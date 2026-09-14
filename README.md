@@ -2,15 +2,22 @@
 
 Templates personnalisés pour Google Tag Manager Server-Side.
 
-## rewrite-items-id-for-google-ads.tpl
+## array-field-override.tpl
 
-Variable server-side qui réécrit `item_id` (et `item_variant`) dans le tableau `items` d'un event, afin de faire correspondre le format d'ID envoyé à Google Ads avec celui du Google Merchant Center (ex : `shopify_FR_{item_id}_{item_variant}`).
+Variable server-side générique qui réécrit un champ donné sur chaque objet d'un tableau (ex : `items`), à partir d'un pattern combinant du texte statique et des valeurs d'autres champs (`{field_name}`), avec une valeur de repli optionnelle si le pattern principal ne se résout pas.
+
+Trois paramètres à configurer :
+
+- **arrayKey** : le chemin du tableau dans l'event data (ex : `items`)
+- **targetField** : le champ à réécrire sur chaque objet (ex : `item_id`)
+- **newValue** : le pattern de la nouvelle valeur (ex : `shopify_FR_{item_variant_id}_{item_id}`)
+- **fallbackValue** : pattern de repli si `newValue` ne se résout pas (optionnel)
 
 Utile pour corriger l'erreur **"Basket data needs attention"** dans Google Ads causée par un mismatch de format d'ID entre le dataLayer et le Merchant Center.
 
 ### Installation
 
 1. Dans votre conteneur GTM Server-Side, allez dans **Templates > Variables** > "Nouveau"
-2. Importez le fichier `rewrite-items-id-for-google-ads.tpl`
-3. Créez une variable à partir de ce template et configurez les champs (clé de l'item ID, clé de la variante, préfixe)
+2. Importez le fichier `array-field-override.tpl`
+3. Créez une variable à partir de ce template et configurez les 4 champs
 4. Utilisez la variable dans une transformation appliquée à votre tag de conversion Google Ads
