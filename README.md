@@ -10,7 +10,7 @@ Paramètres à configurer :
 
 - **arrayKey** : le chemin du tableau dans l'event data (ex : `items`)
 - **targetField** : le champ à réécrire sur chaque objet (ex : `item_id`)
-- **newValue** : le pattern de la nouvelle valeur (ex : `shopify_FR_{item_variant_id}_{item_id}`)
+- **newValue** : le pattern de la nouvelle valeur (ex : `shopify_FR_{item_id}_{item_variant_id}`)
 - **fallbackValue** : pattern de repli si `newValue` ne se résout pas (optionnel)
 - **Exclude items with price 0** : case cochée par défaut, qui retire du tableau les objets dont le champ `price` vaut 0 (cadeau offert, échantillon). Les objets sans champ `price` sont conservés
 
